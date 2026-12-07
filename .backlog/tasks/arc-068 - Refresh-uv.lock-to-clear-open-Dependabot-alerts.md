@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:40:23Z'
-updated_date: '2026-12-07T16:40:33Z'
+updated_date: '2026-12-07T16:40:49Z'
 labels: []
 dependencies: []
 priority: high
@@ -33,6 +33,8 @@ GitHub reports open Dependabot alerts on the default branch (1 critical, 9 high,
 Checked all 84 open alerts from the Dependabot API (uv.lock only) against the new versions with packaging.SpecifierSet: none still in range. GHSA-gvp8-978c-rx2q (PyJWT, no patched version listed) covers <=2.13.0 only.
 ruff 0.17.6 check + format clean with no config change. 237/237 on 3.11, 3.12, 3.13 with -W error::DeprecationWarning; stdio smoke test passes (46 tools).
 No CHANGELOG entry: no pin changed, and uvx installs resolve fresh versions anyway.
+
+Committed 3f33797 on branch deps/lock-refresh-2026-12; PR #4 (base main).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
