@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:50:56Z'
-updated_date: '2026-12-07T16:54:26Z'
+updated_date: '2026-12-07T16:54:47Z'
 labels: []
 dependencies: []
 priority: high
@@ -39,6 +39,8 @@ Rename was mechanical except where `mcp-archimate` is the GitHub repo name (URLs
 Authorship: a name-only entry in `authors` lands in core-metadata `Author` while the emailed one goes to `Author-email`, so PyPI would have shown the maintainer as "Author". Byron Delgado stays sole author; Xavier Mayeur is listed only under `maintainers` (no email published). NOTICE carries both copyrights.
 CONTRIBUTING one-time setup rewritten: it said "already done", which is false for the new project name. Note: a pending publisher does NOT reserve a PyPI name; the first upload does.
 Verified: ruff clean; 237/237 on 3.11-3.13 (-W error::DeprecationWarning); uv build --no-sources gives mcp_pyarchimate-0.10.0 wheel+sdist, sdist hygiene clean (239 KB); wheel installs into a clean venv, exposes only `mcp-pyarchimate`, smoke test 46 tools; METADATA Name mcp-pyarchimate, Author-email Byron Delgado, Maintainer Xavier Mayeur, LICENSE and NOTICE shipped; check_release_version.py v0.10.0 passes.
+
+Committed 2dc0bd9 on branch release/mcp-pyarchimate-0.10.0; PR #6 (base main).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
