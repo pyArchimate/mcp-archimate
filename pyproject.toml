@@ -1,5 +1,5 @@
 [project]
-name = "mcp-archimate"
+name = "mcp-pyarchimate"
 # Single-sourced from pyarchimate_mcp_server/__init__.py — see [tool.hatch.version].
 # The version used to be duplicated here and drifted; the release workflow now
 # reads __version__ to check that a vX.Y.Z tag matches what it is publishing.
@@ -26,8 +26,16 @@ dependencies = [
     "pydantic>=2.11.0,<3.0.0",
     "lxml>=6.1.0,<7.0.0",
 ]
+# Byron Delgado wrote mcp-archimate, which this project forks (see NOTICE and
+# decision-018), so he stays the sole listed author; Xavier Mayeur maintains
+# the fork published as mcp-pyarchimate. Keep the maintainer out of `authors`:
+# core metadata puts a name-only entry in the `Author` field and the emailed one
+# in `Author-email`, and PyPI then shows the maintainer as "Author".
 authors = [
     {name = "Byron Delgado", email = "delgadobyron+mcparchimate@gmail.com"},
+]
+maintainers = [
+    {name = "Xavier Mayeur"},
 ]
 keywords = ["archimate", "mcp", "enterprise-architecture", "modeling", "archi"]
 # GPL-3.0-or-later, not a permissive license, and not a free choice: pyArchimate
@@ -58,7 +66,7 @@ Issues = "https://github.com/pyArchimate/mcp-archimate/issues"
 Changelog = "https://github.com/pyArchimate/mcp-archimate/blob/main/CHANGELOG.md"
 
 [project.scripts]
-mcp-archimate = "pyarchimate_mcp_server.server:main"
+mcp-pyarchimate = "pyarchimate_mcp_server.server:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -129,7 +137,7 @@ line-ending = "auto"
 dev = [
     # The `[cli]` extra (typer, rich, pygments, markdown-it-py, mdurl,
     # shellingham, annotated-doc) exists solely for the `mcp` console script
-    # behind `uv run mcp dev`. Dev-only, so `uvx mcp-archimate` installs stay
+    # behind `uv run mcp dev`. Dev-only, so `uvx mcp-pyarchimate` installs stay
     # lean; uv installs dev groups by default, so `mcp dev` keeps working.
     "mcp[cli]>=1.28.1,<2.0.0",
     "pytest>=9.0.3,<10.0.0",

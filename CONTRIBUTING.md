@@ -22,7 +22,7 @@ uv run pytest                                    # all tests
 uv run pytest tests/test_model_manager.py        # one file
 uv run ruff check                                # lint
 uv run ruff format                               # format
-uv run mcp-archimate                             # run the server over stdio
+uv run mcp-pyarchimate                             # run the server over stdio
 uv run mcp dev pyarchimate_mcp_server/server.py  # run with MCP Inspector
 ```
 
@@ -170,8 +170,8 @@ uv pip install --python /tmp/check/bin/python \
   --index-url https://test.pypi.org/simple/ \
   --extra-index-url https://pypi.org/simple/ \
   --index-strategy unsafe-best-match \
-  mcp-archimate
-uv run python scripts/smoke_test_mcp.py /tmp/check/bin/mcp-archimate --expect-tools 46
+  mcp-pyarchimate
+uv run python scripts/smoke_test_mcp.py /tmp/check/bin/mcp-pyarchimate --expect-tools 46
 ```
 
 The `--extra-index-url` and `--index-strategy` are needed because dependencies
@@ -203,19 +203,21 @@ gh api repos/OWNER/REPO/git/ref/tags/TAG --silent -i | head -1   # want 200
 
 Official `actions/*` do publish floating majors, so `@v7` is fine there.
 
-### One-time setup — already done
+### One-time setup
 
 Recorded for reference and for anyone forking this. No API token is stored
 anywhere; publishing is entirely OIDC.
 
-> The repository moved from `byrondelgado/mcp-archimate` to
-> `pyArchimate/mcp-archimate` on 2026-12-03. Trusted Publishing is keyed on
-> the owner, so the PyPI and TestPyPI publishers and both GitHub environments
-> below must be registered again for `pyArchimate` before the next release.
+> History: the repository moved from `byrondelgado/mcp-archimate` to
+> `pyArchimate/mcp-archimate` on 2026-12-03, and from 0.10.0 the fork publishes
+> to PyPI as `mcp-pyarchimate` instead of `mcp-archimate` (upstream's project,
+> which this repository cannot publish to). Trusted Publishing is keyed on the
+> project name and the owner, so the publishers below are registered for
+> `mcp-pyarchimate` and `pyArchimate`. The GitHub repository keeps its name.
 
 | Where | What |
 | --- | --- |
-| [PyPI](https://pypi.org/manage/account/publishing/) | Trusted Publisher: project `mcp-archimate`, owner `pyArchimate`, repo `mcp-archimate`, workflow `release.yml`, environment `pypi` |
+| [PyPI](https://pypi.org/manage/account/publishing/) | Trusted Publisher: project `mcp-pyarchimate`, owner `pyArchimate`, repo `mcp-archimate`, workflow `release.yml`, environment `pypi` |
 | [TestPyPI](https://test.pypi.org/manage/account/publishing/) | identical, environment `testpypi` |
 | GitHub → Settings → Environments | `pypi` with a **required reviewer**; `testpypi` with none |
 
