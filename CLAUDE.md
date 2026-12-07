@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Model Context Protocol (MCP) server for ArchiMate enterprise-architecture modeling, built on FastMCP and backed by the `pyArchimate` library (pinned to `~=2.5.0`). The server manages **one in-memory ArchiMate model per process** (the "active model"); every tool and resource operates on it. Creating or loading a model replaces the current one.
+A Model Context Protocol (MCP) server (published on PyPI as `mcp-pyarchimate`, a fork of `mcp-archimate`; see Repository notes) for ArchiMate enterprise-architecture modeling, built on FastMCP and backed by the `pyArchimate` library (pinned to `~=2.5.0`). The server manages **one in-memory ArchiMate model per process** (the "active model"); every tool and resource operates on it. Creating or loading a model replaces the current one.
 
 ## Commands
 
@@ -17,7 +17,7 @@ uv run pytest tests/test_model_manager.py           # run one test file
 uv run pytest tests/test_workflow_tools.py::test_inspect_active_model_requires_loaded_model  # run one test
 uv run ruff check                                   # lint
 uv run ruff format                                  # format
-uv run python -m pyarchimate_mcp_server.server      # run the server (or: uv run mcp-archimate)
+uv run python -m pyarchimate_mcp_server.server      # run the server (or: uv run mcp-pyarchimate)
 uv run mcp dev pyarchimate_mcp_server/server.py     # run with MCP Inspector
 ```
 
@@ -133,7 +133,7 @@ The accepted values come from `viewpoint_catalogs()`, which `list_supported_type
 The pin *shapes* in `pyproject.toml` are deliberate and differ per package:
 
 - `mcp>=1.28.1,<2.0.0` — an explicit range, deliberately **not** a three-part `~=`. `~=1.21.1` silently capped the SDK for eight months; do not reintroduce that shape. The `<2` ceiling follows upstream's own v1/v2 branch split (v2 renames `FastMCP` to `MCPServer` and moves low-level `Server` handlers to constructor params).
-- The `[cli]` extra is **dev-only** (`[dependency-groups].dev`), not a runtime dependency. The whole SDK import surface is two lines in `mcp_app.py` (`FastMCP`, `ToolAnnotations`), so dropping the extra keeps `uvx mcp-archimate` installs lean; nothing in the package or tests imports typer/rich/click.
+- The `[cli]` extra is **dev-only** (`[dependency-groups].dev`), not a runtime dependency. The whole SDK import surface is two lines in `mcp_app.py` (`FastMCP`, `ToolAnnotations`), so dropping the extra keeps `uvx mcp-pyarchimate` installs lean; nothing in the package or tests imports typer/rich/click.
 - `pyArchimate~=2.5.0` — deliberately a three-part `~=` (2.5.x only), *unlike* `mcp`. 2.x also raised the Python floor to 3.11 (`enum.StrEnum`); `requires-python`, ruff's target and the CI matrix follow it. `layout.py` imports pyArchimate's **internal** layout surface (`LayoutConfig`, `RoutingConfig`, `auto_layout`, `auto_route` from `pyArchimate.view.layout`), which carries no stability guarantee, so every minor bump earns an evaluation task rather than arriving silently.
 
 ### pyArchimate API constraints (pinned 2.5.x)
@@ -201,6 +201,8 @@ Tool-surface or behavior changes are expected to update the matching docs in the
 Retired in 0.7.0 and not to be recreated: `docs/SDD.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/UPGRADE_REPORT_2026-07-24.md`, `docs/PYPI_PUBLIC_RELEASE_PLAN.md`, `docs/mcp_documentation.md`. The first four were point-in-time plans and reports that drifted; the last was a vendored upstream snapshot. Historical Backlog tasks still reference them — that is accurate history, not a broken link to repair.
 
 ## Repository notes
+
+- **This repository is a fork, published under its own name.** It forked Byron Delgado's `byrondelgado/mcp-archimate` on 2026-12-02 (at 0.8.0) and publishes to PyPI as **`mcp-pyarchimate`** from 0.10.0 (decision-018). The distribution, the console script and the MCP server name (`mcp_app.py`, pinned by `test_server_identity.py`) are `mcp-pyarchimate`; the import module stays `pyarchimate_mcp_server` and the GitHub repository stays `pyArchimate/mcp-archimate`, so GitHub URLs and checkout paths keep the old name. Never publish as `mcp-archimate` (upstream's PyPI project), never remove Byron Delgado's copyright from `NOTICE` or his authorship from `pyproject.toml`, and keep the fork statement at the top of `README.md` (it is also the PyPI page).
 
 - `AGENTS.md` is the Codex entrypoint and delegates here; keep this file the single canonical instruction body.
 - Project agent skills live in `.agents/skills/` (canonical location). `.claude/skills` is a relative symlink to it — edit skills only under `.agents/skills/` and never replace the symlink with a real directory.

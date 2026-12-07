@@ -1,9 +1,21 @@
-# mcp-archimate
+# mcp-pyarchimate
 
 [![CI](https://github.com/pyArchimate/mcp-archimate/actions/workflows/ci.yml/badge.svg)](https://github.com/pyArchimate/mcp-archimate/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/mcp-archimate)](https://pypi.org/project/mcp-archimate/)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-archimate)](https://pypi.org/project/mcp-archimate/)
+[![PyPI](https://img.shields.io/pypi/v/mcp-pyarchimate)](https://pypi.org/project/mcp-pyarchimate/)
+[![Python](https://img.shields.io/pypi/pyversions/mcp-pyarchimate)](https://pypi.org/project/mcp-pyarchimate/)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](https://github.com/pyArchimate/mcp-archimate/blob/main/LICENSE)
+
+> **A maintained fork of [mcp-archimate](https://github.com/byrondelgado/mcp-archimate)
+> by Byron Delgado**, published on PyPI under its own name, `mcp-pyarchimate`, from
+> version 0.10.0. It is not the original package and is not endorsed by its author.
+> The fork started on 2026-12-02 from upstream 0.8.0. It carries the changes
+> offered upstream as [pull requests](https://github.com/byrondelgado/mcp-archimate/pulls)
+> (#8–#10), which are not merged there yet: pyArchimate 2.3–2.5, connection
+> routing through pyArchimate's own router and the `auto_route_view` tool.
+> The original `mcp-archimate` package on PyPI is upstream's and stays at 0.8.0.
+> To switch, replace `mcp-archimate` with `mcp-pyarchimate` in your client
+> configuration. The import module is still `pyarchimate_mcp_server`, so do not
+> install both packages into the same Python environment (`uvx` keeps them apart).
 
 An [MCP](https://modelcontextprotocol.io/) server that lets an AI agent build,
 validate and export real [ArchiMate](https://www.opengroup.org/archimate-forum/archimate-overview)
@@ -42,7 +54,7 @@ should be.
 Nothing to clone. With [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uvx mcp-archimate
+uvx mcp-pyarchimate
 ```
 
 That runs the server over stdio, which is what an MCP client wants. Running it in
@@ -51,8 +63,8 @@ a terminal by hand will just sit there waiting for JSON-RPC — that is correct.
 Alternatives:
 
 ```bash
-pipx run mcp-archimate
-pip install mcp-archimate
+pipx run mcp-pyarchimate
+pip install mcp-pyarchimate
 ```
 
 Requires Python 3.11 or newer.
@@ -62,7 +74,7 @@ Requires Python 3.11 or newer.
 **Claude Code:**
 
 ```bash
-claude mcp add archimate -- uvx mcp-archimate
+claude mcp add archimate -- uvx mcp-pyarchimate
 ```
 
 **Claude Desktop** — in `claude_desktop_config.json`:
@@ -72,7 +84,7 @@ claude mcp add archimate -- uvx mcp-archimate
   "mcpServers": {
     "archimate": {
       "command": "uvx",
-      "args": ["mcp-archimate"]
+      "args": ["mcp-pyarchimate"]
     }
   }
 }
@@ -83,13 +95,13 @@ claude mcp add archimate -- uvx mcp-archimate
 ```toml
 [mcp_servers.archimate]
 command = "uvx"
-args = ["mcp-archimate"]
+args = ["mcp-pyarchimate"]
 ```
 
 **MCP Inspector:**
 
 ```bash
-npx @modelcontextprotocol/inspector uvx mcp-archimate
+npx @modelcontextprotocol/inspector uvx mcp-pyarchimate
 ```
 
 No API keys and no configuration file. The only environment variables it reads
@@ -338,6 +350,13 @@ See [CONTRIBUTING.md](https://github.com/pyArchimate/mcp-archimate/blob/main/CON
 that look like mistakes and are not.
 
 ## Credits
+
+**[mcp-archimate](https://github.com/byrondelgado/mcp-archimate)** was written by
+**Byron Delgado**, who created the project: its tool surface, model manager,
+validation and quality layers, layout engine and documentation. This fork keeps
+his copyright and builds on that work; see [NOTICE](https://github.com/pyArchimate/mcp-archimate/blob/main/NOTICE)
+and the [CHANGELOG](https://github.com/pyArchimate/mcp-archimate/blob/main/CHANGELOG.md)
+for what changed since.
 
 This server is built on **[pyArchimate](https://github.com/pyArchimate/pyArchimate)**
 by **Xavier Mayeur**, which does the actual ArchiMate modelling work. Every model

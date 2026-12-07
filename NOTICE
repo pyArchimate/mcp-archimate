@@ -1,5 +1,15 @@
-mcp-archimate
+mcp-pyarchimate
 Copyright (C) 2025-2026 Byron Delgado
+Copyright (C) 2026 Xavier Mayeur (modifications since 2026-12-02)
+
+mcp-pyarchimate is a modified version of mcp-archimate by Byron Delgado,
+https://github.com/byrondelgado/mcp-archimate, published on PyPI as
+mcp-archimate. This fork started on 2026-12-02 from upstream's main branch
+at version 0.8.0 (commit 6849b90) and has been maintained separately since,
+at https://github.com/pyArchimate/mcp-archimate. From version 0.10.0 it is
+published on PyPI under its own name, mcp-pyarchimate, so it is never
+mistaken for the original. Every change since the fork is recorded in
+CHANGELOG.md and in the git history.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
@@ -10,7 +20,7 @@ version. See the LICENSE file for the full text.
 Built on pyArchimate
 --------------------
 
-mcp-archimate is a Model Context Protocol server wrapped around pyArchimate,
+mcp-pyarchimate is a Model Context Protocol server wrapped around pyArchimate,
 which does the actual ArchiMate modelling work. Every model this server
 creates, reads, lays out, validates and exports passes through it.
 
@@ -20,7 +30,7 @@ creates, reads, lays out, validates and exports passes through it.
     Licensed under the GNU General Public License v3.0
 
 pyArchimate is a required runtime dependency, not an optional backend, and it
-is GPL-3.0-only. That is why mcp-archimate is distributed under the GPL rather
+is GPL-3.0-only. That is why mcp-pyarchimate is distributed under the GPL rather
 than a permissive license: the program cannot function without it, so the
 combined work users actually run is governed by the GPL. Distributing this
 server under permissive terms would misrepresent that.

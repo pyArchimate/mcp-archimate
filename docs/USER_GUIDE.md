@@ -54,7 +54,7 @@ The project's runtime dependencies are:
 
 These four are all a normal install pulls in. The `mcp[cli]` extra — which
 provides the `mcp` command behind `uv run mcp dev` — is a **development**
-dependency, not a runtime one, so `uvx mcp-archimate` stays lean. `uv sync`
+dependency, not a runtime one, so `uvx mcp-pyarchimate` stays lean. `uv sync`
 installs it by default in a checkout.
 
 ## Installation
@@ -63,15 +63,22 @@ You do not need a checkout to use this server. With
 [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uvx mcp-archimate
+uvx mcp-pyarchimate
 ```
 
 That fetches the published package and runs it over stdio. Alternatives:
 
 ```bash
-pipx run mcp-archimate
-pip install mcp-archimate
+pipx run mcp-pyarchimate
+pip install mcp-pyarchimate
 ```
+
+**Coming from `mcp-archimate`?** This server is published as `mcp-pyarchimate`
+from 0.10.0: a maintained fork of Byron Delgado's
+[mcp-archimate](https://github.com/byrondelgado/mcp-archimate), whose own PyPI
+package stays at 0.8.0. Replace `mcp-archimate` with `mcp-pyarchimate` in your
+client configuration; nothing else changes. Both packages provide the module
+`pyarchimate_mcp_server`, so do not `pip install` both into one environment.
 
 Requires Python 3.11 or newer. The server needs no API keys and no configuration
 file. Two optional environment variables confine the file tools — see
@@ -91,7 +98,7 @@ uv sync --all-groups
 Verify it starts:
 
 ```bash
-uv run mcp-archimate
+uv run mcp-pyarchimate
 ```
 
 It will sit waiting for JSON-RPC on stdin — that is correct behaviour for a
@@ -99,16 +106,16 @@ stdio MCP server, not a hang. Stop it with `Ctrl+C`.
 
 ## Running The Server
 
-Normal use is `uvx mcp-archimate`, which your MCP client runs for you (see the
+Normal use is `uvx mcp-pyarchimate`, which your MCP client runs for you (see the
 next section). From a checkout, either of these is equivalent:
 
 ```bash
-uv run mcp-archimate
+uv run mcp-pyarchimate
 uv run python -m pyarchimate_mcp_server.server
 ```
 
 All three run the same FastMCP application, which identifies itself to clients
-as `mcp-archimate` with the installed package version.
+as `mcp-pyarchimate` with the installed package version.
 
 ## Security Model
 
@@ -159,7 +166,7 @@ prompts stay portable.
 ### Claude Code
 
 ```bash
-claude mcp add archimate -- uvx mcp-archimate
+claude mcp add archimate -- uvx mcp-pyarchimate
 ```
 
 ### Claude Desktop
@@ -171,7 +178,7 @@ In `claude_desktop_config.json`:
   "mcpServers": {
     "archimate": {
       "command": "uvx",
-      "args": ["mcp-archimate"]
+      "args": ["mcp-pyarchimate"]
     }
   }
 }
@@ -186,13 +193,13 @@ In `~/.codex/config.toml`:
 ```toml
 [mcp_servers.archimate]
 command = "uvx"
-args = ["mcp-archimate"]
+args = ["mcp-pyarchimate"]
 ```
 
 ### MCP Inspector
 
 ```bash
-npx @modelcontextprotocol/inspector uvx mcp-archimate
+npx @modelcontextprotocol/inspector uvx mcp-pyarchimate
 ```
 
 From a checkout, with the dev dependencies installed:
@@ -214,7 +221,7 @@ While developing, point the client at your working copy:
   "mcpServers": {
     "archimate": {
       "command": "uv",
-      "args": ["--directory", "/absolute/path/to/mcp-archimate", "run", "mcp-archimate"]
+      "args": ["--directory", "/absolute/path/to/mcp-archimate", "run", "mcp-pyarchimate"]
     }
   }
 }
@@ -222,7 +229,7 @@ While developing, point the client at your working copy:
 
 ### Custom clients
 
-Launch `uvx mcp-archimate` as a subprocess and speak JSON-RPC over its stdin and
+Launch `uvx mcp-pyarchimate` as a subprocess and speak JSON-RPC over its stdin and
 stdout. Nothing else is required — no port, no auth, no handshake beyond the
 standard MCP `initialize`.
 
@@ -2186,14 +2193,14 @@ Triggering
 ### The MCP Client Shows No Tools
 
 Check the command in your client configuration. With a PyPI install it should be
-`uvx mcp-archimate` with no extra arguments; from a checkout it needs
-`uv --directory /absolute/path/to/mcp-archimate run mcp-archimate`. Restart the
+`uvx mcp-pyarchimate` with no extra arguments; from a checkout it needs
+`uv --directory /absolute/path/to/mcp-archimate run mcp-pyarchimate`. Restart the
 client after editing the configuration — most read it only at startup.
 
 Confirm the server itself is fine by talking to it directly:
 
 ```bash
-npx @modelcontextprotocol/inspector uvx mcp-archimate
+npx @modelcontextprotocol/inspector uvx mcp-pyarchimate
 ```
 
 If the Inspector lists 46 tools, the server is working and the problem is in the
@@ -2202,7 +2209,7 @@ client configuration.
 ### The Server Seems To Hang When I Run It
 
 It is not hanging. A stdio MCP server waits for JSON-RPC on stdin, so running
-`uvx mcp-archimate` in a terminal correctly produces no output and no prompt.
+`uvx mcp-pyarchimate` in a terminal correctly produces no output and no prompt.
 Your MCP client is what feeds it. Press `Ctrl+C`.
 
 ### `ModelNotFoundError`

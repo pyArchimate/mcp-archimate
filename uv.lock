@@ -741,7 +741,7 @@ cli = [
 ]
 
 [[package]]
-name = "mcp-archimate"
+name = "mcp-pyarchimate"
 source = { editable = "." }
 dependencies = [
     { name = "lxml" },

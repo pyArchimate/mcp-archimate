@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drive an installed mcp-archimate over stdio and check it answers correctly.
+"""Drive an installed mcp-pyarchimate over stdio and check it answers correctly.
 
 Unit tests call the tool functions directly, with no MCP client and no process
 boundary. That leaves two failure modes invisible:
@@ -11,7 +11,7 @@ boundary. That leaves two failure modes invisible:
 
 Both only show up when you talk to the real process, which is what this does.
 
-    uv run python scripts/smoke_test_mcp.py /path/to/bin/mcp-archimate
+    uv run python scripts/smoke_test_mcp.py /path/to/bin/mcp-pyarchimate
 """
 
 from __future__ import annotations
@@ -192,7 +192,7 @@ def summarize(responses: dict[int, dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", help="path to the mcp-archimate executable")
+    parser.add_argument("command", help="path to the mcp-pyarchimate executable")
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument(
         "--expect-tools",

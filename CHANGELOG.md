@@ -5,10 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.10.0] - 2026-12-07
+
+First release of this fork on PyPI, under a new name. Upgrade to
+pyArchimate 2.5.
+
+**Breaking for installs:** the package and its command are now
+`mcp-pyarchimate`. Replace `mcp-archimate` with `mcp-pyarchimate` in your MCP
+client configuration (`uvx mcp-pyarchimate`). The tools, resources, prompts and
+the import module `pyarchimate_mcp_server` are unchanged.
+
+0.9.0 below was never published to PyPI; 0.10.0 is the first published
+release that contains it.
 
 ### Changed
 
+- **Published as `mcp-pyarchimate`, a maintained fork of `mcp-archimate`.**
+  This project forked Byron Delgado's
+  [mcp-archimate](https://github.com/byrondelgado/mcp-archimate) on 2026-12-02,
+  from version 0.8.0. Its pyArchimate upgrades were offered upstream as pull
+  requests and are not merged there, so the fork publishes under its own PyPI name
+  rather than as `mcp-archimate`, which remains upstream's package (0.8.0).
+  The console script and the name the server reports to MCP clients are
+  `mcp-pyarchimate`; the import module keeps its name, so do not install both
+  packages into one Python environment. NOTICE and the README record the
+  fork, and Byron Delgado's copyright is kept.
 - **pyArchimate 2.5.x.** The pin moves from `pyArchimate~=2.4.0` to
   `pyArchimate~=2.5.0`, still limited to one minor series. Layouts and
   connection routes are unchanged from 2.4: both layout engines produce the
@@ -20,6 +41,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pyArchimate 2.4 each band was drawn as a dark-grey box with a stray Business
   Actor icon in its corner; pyArchimate 2.5 renders it as a light-grey Archi
   group with its label. The `.archimate` exports were never affected.
+
+### Security
+
+- **Dependencies refreshed in `uv.lock`** to clear the open security
+  advisories, among them PyJWT 2.15.1 (critical advisory), urllib3 2.8.0,
+  cryptography 51.0.1, filelock 4.3.3 and virtualenv 21.16.0, plus mcp 1.30.0.
+  No version range in `pyproject.toml` changed, so `uvx` installs, which
+  resolve fresh versions, were already able to pick these up.
 
 ## [0.9.0] - 2026-12-04
 

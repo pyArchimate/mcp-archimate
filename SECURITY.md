@@ -17,7 +17,7 @@ Only the latest released version receives security fixes. This project is at
 
 ## What this server is, in security terms
 
-`mcp-archimate` is a **local, stdio-only MCP server**. It has no network listener,
+`mcp-pyarchimate` is a **local, stdio-only MCP server**. It has no network listener,
 no HTTP or SSE transport, no authentication layer and no multi-tenancy, because it
 is designed to be launched as a subprocess by an MCP client on your own machine.
 Everything below follows from that.
@@ -52,7 +52,7 @@ tightest useful setting:
   "mcpServers": {
     "archimate": {
       "command": "uvx",
-      "args": ["mcp-archimate"],
+      "args": ["mcp-pyarchimate"],
       "env": {
         "MCP_ARCHIMATE_ALLOWED_READ_ROOTS": "/Users/you/Models",
         "MCP_ARCHIMATE_ALLOWED_WRITE_ROOTS": "/Users/you/Models/exports"

@@ -6,7 +6,7 @@
 #
 #   [mcp_servers.archimate]
 #   command = "uvx"
-#   args = ["mcp-archimate"]
+#   args = ["mcp-pyarchimate"]
 #
 # The block below runs the server from a local clone instead, which is what
 # you want while developing. Replace the --directory value with the path to
@@ -19,6 +19,6 @@ args = [
     "--directory",
     "/path/to/mcp-archimate",
     "run",
-    "mcp-archimate",
+    "mcp-pyarchimate",
 ]
 enabled = false

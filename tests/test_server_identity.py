@@ -21,7 +21,7 @@ def _initialization_options():
 
 def test_server_reports_its_own_name():
     """The name clients display must match the distribution and console script."""
-    assert _initialization_options().server_name == "mcp-archimate"
+    assert _initialization_options().server_name == "mcp-pyarchimate"
 
 
 def test_server_reports_its_own_version():

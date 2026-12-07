@@ -97,7 +97,7 @@ Tooling notes:
 mcp = FastMCP(
     # Matches the distribution, the import package's project name and the console
     # script. Clients show this in their server list.
-    name="mcp-archimate",
+    name="mcp-pyarchimate",
     instructions=SERVER_INSTRUCTIONS,
     lifespan=app_lifespan,
     dependencies=["pyArchimate", "lxml", "pydantic"],

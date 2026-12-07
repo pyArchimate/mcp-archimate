@@ -79,7 +79,7 @@ jobs:
           uv venv /tmp/verify
           uv pip install --python /tmp/verify/bin/python dist/*.whl
           /tmp/verify/bin/python -c "import pyarchimate_mcp_server as p; print(p.__version__)"
-          test -x /tmp/verify/bin/mcp-archimate
+          test -x /tmp/verify/bin/mcp-pyarchimate
 
       # Talks JSON-RPC to the installed console script. Catches two things unit
       # tests structurally cannot: a tool module missing from the imports in
@@ -88,7 +88,7 @@ jobs:
       - name: Smoke test the MCP surface over stdio
         run: >
           uv run python scripts/smoke_test_mcp.py
-          /tmp/verify/bin/mcp-archimate --expect-tools 46
+          /tmp/verify/bin/mcp-pyarchimate --expect-tools 46
 
       - uses: actions/upload-artifact@v7
         with:
