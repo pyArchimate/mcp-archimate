@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:50:56Z'
-updated_date: '2026-12-07T16:54:47Z'
+updated_date: '2026-12-07T17:13:45Z'
 labels: []
 dependencies: []
 priority: high
@@ -41,10 +41,15 @@ CONTRIBUTING one-time setup rewritten: it said "already done", which is false fo
 Verified: ruff clean; 237/237 on 3.11-3.13 (-W error::DeprecationWarning); uv build --no-sources gives mcp_pyarchimate-0.10.0 wheel+sdist, sdist hygiene clean (239 KB); wheel installs into a clean venv, exposes only `mcp-pyarchimate`, smoke test 46 tools; METADATA Name mcp-pyarchimate, Author-email Byron Delgado, Maintainer Xavier Mayeur, LICENSE and NOTICE shipped; check_release_version.py v0.10.0 passes.
 
 Committed 2dc0bd9 on branch release/mcp-pyarchimate-0.10.0; PR #6 (base main).
+
+Released 2026-12-07. Before tagging, pyArchimate/mcp-archimate had no GitHub environments (they existed only upstream), so a tag push would have auto-created them unprotected; created them via the API to mirror upstream: `pypi` with required reviewer xmayeur and deployment policy tag `v*`, `testpypi` open. PyPI/TestPyPI pending publishers set up by the owner.
+Annotated tag v0.10.0 on main 9835bf1; release run 47874924173: Verify, Build, Publish to PyPI (after owner approval) and Create GitHub Release succeeded; Publish to TestPyPI skipped by design (workflow_dispatch only).
+Verified from PyPI: metadata name mcp-pyarchimate 0.10.0, Author-email Byron Delgado, Maintainer Xavier Mayeur, GPL-3.0-or-later, README fork notice as description; fresh pip install pulls pyArchimate 2.5.0 / mcp 1.30.0 and the stdio smoke test passes (46 tools); `uvx --from mcp-pyarchimate==0.10.0` runs. GitHub release v0.10.0 carries wheel and sdist.
+Commented on upstream byrondelgado/mcp-archimate PRs #8, #9, #10 pointing to the fork; PRs left open.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Prepared the first PyPI release of this fork as mcp-pyarchimate 0.10.0: distribution, console script and MCP server name renamed; module pyarchimate_mcp_server and the GitHub repo name kept (decision-018). License and fairness: LICENSE unchanged, NOTICE keeps Byron Delgado's copyright and adds a dated fork statement plus the maintainer's copyright for modifications; Byron stays sole author in package metadata; README (also the PyPI page) opens with the fork notice, disclaims endorsement and credits him; CHANGELOG 0.10.0 explains the rename and that 0.9.0 was never published. Docs, workflows, smoke test and CONTRIBUTING trusted-publisher setup updated. Verified by tests, build, sdist hygiene and a smoke test of the built wheel. Not done here (owner-only): PyPI/TestPyPI pending publishers, the v0.10.0 tag.
+Published this fork to PyPI as mcp-pyarchimate 0.10.0 (https://pypi.org/project/mcp-pyarchimate/, GitHub release v0.10.0). Distribution, console script and MCP server name renamed; module pyarchimate_mcp_server and the GitHub repo name kept (decision-018). License and fairness: LICENSE unchanged, NOTICE keeps Byron Delgado's copyright with a dated fork statement and the maintainer's copyright for modifications; Byron stays sole author in package metadata; README (the PyPI page) opens with the fork notice, disclaims endorsement and credits him; CHANGELOG 0.10.0 explains the rename and that 0.9.0 was never published. Release gate restored by creating the missing `pypi` (required reviewer, `v*` tags only) and `testpypi` environments. Verified the published package installs and passes the stdio smoke test. Upstream PRs #8-#10 carry a pointer to the fork.
 <!-- SECTION:FINAL_SUMMARY:END -->
