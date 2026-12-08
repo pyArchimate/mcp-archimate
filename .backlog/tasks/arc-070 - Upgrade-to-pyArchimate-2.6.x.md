@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T19:47:38Z'
-updated_date: '2026-12-08T19:59:56Z'
+updated_date: '2026-12-08T20:02:04Z'
 labels: []
 dependencies: []
 priority: high
@@ -49,6 +49,8 @@ ruff check + format clean. Suite 238/238 on 3.11, 3.12, 3.13 with -W error::Depr
 Committed on branch pyArchimate2.6.x; PR #7 merged to main (72d2969). Released as 0.11.0: tag v0.11.0, release run 48147576517 (Verify + Build passed; Publish to PyPI awaiting maintainer approval of the pypi environment).
 
 Upstream: opened byrondelgado/mcp-archimate#11 (base dev) from branch pyArchimate2.6.x-upstream, stacked on #10, #9 and #8 (merge those first). It carries only the upgrade commit cherry-picked onto pyArchimate2.5.x (49b743b), without the fork's rename and 0.11.0 release commits; the CHANGELOG entry sits in upstream's [Unreleased] section.
+
+Published 2026-12-08: release run 48147576517 succeeded after maintainer approval; mcp-pyarchimate 0.11.0 on PyPI (wheel + sdist) and GitHub Release v0.11.0. Clean install from PyPI resolves pyArchimate 2.6.0 and passes the stdio smoke test (46 tools).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
