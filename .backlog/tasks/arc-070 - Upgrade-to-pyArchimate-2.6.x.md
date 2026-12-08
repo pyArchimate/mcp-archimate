@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T19:47:38Z'
-updated_date: '2026-12-08T19:51:39Z'
+updated_date: '2026-12-08T19:55:37Z'
 labels: []
 dependencies: []
 priority: high
@@ -45,6 +45,8 @@ Upstream diff (feature 022): new view.layout.ordering (crossing-aware ordering, 
 Large fixture, scored with 2.6 crossing_summary on native exports: internal placement hash-identical; internal routes differ at 8/20 stacks, crossings and bends equal, overlaps 8->3 / 102->92. pyarchimate with ordering off: byte-identical to 2.5.0. pyarchimate with ordering on: crossings 111->96 / 671->486, length -12%/-16%, bends +18%/+33%, overlaps 5->10 / 10->18, 20-stack time 863->599 ms.
 Chose to own crossing_ordering=True explicitly (PYARCHIMATE_CROSSING_ORDERING), same rule as grid size. New test test_pyarchimate_engine_owns_crossing_ordering_and_it_cuts_crossings passes on 2.6, fails on 2.5.0 (TypeError: unexpected kwarg crossing_ordering).
 ruff check + format clean. Suite 238/238 on 3.11, 3.12, 3.13 with -W error::DeprecationWarning. Built wheel stdio smoke test passes (46 tools). decision-006 retitled via CLI.
+
+Committed on branch pyArchimate2.6.x; PR #7 merged to main (72d2969). Released as 0.11.0: tag v0.11.0, release run 48147576517 (Verify + Build passed; Publish to PyPI awaiting maintainer approval of the pypi environment).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
